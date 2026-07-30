@@ -111,7 +111,7 @@
             z-index: 1;
         }
 
-        /* ===== КАРТОЧКИ С НЕОНОМ ===== */
+        /* ===== КАРТОЧКИ ===== */
         .emoji-card {
             background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(12px);
@@ -131,7 +131,6 @@
             overflow: hidden;
         }
 
-        /* Неоновый бордер-эффект при ховере */
         .emoji-card::before {
             content: '';
             position: absolute;
@@ -249,6 +248,94 @@
             font-weight: 200;
         }
 
+        /* ===== МОДАЛЬНОЕ ОКНО 18+ ===== */
+        .age-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .age-modal.active {
+            display: flex;
+        }
+
+        .age-modal .modal-content {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            padding: 40px 50px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+        }
+
+        .age-modal .modal-emoji {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .age-modal .modal-title {
+            color: #fff;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .age-modal .modal-subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .age-modal .modal-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .age-modal .modal-btn {
+            padding: 12px 36px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            letter-spacing: 1px;
+        }
+
+        .age-modal .modal-btn-yes {
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            color: #0b0b1a;
+        }
+
+        .age-modal .modal-btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .age-modal .modal-btn-no {
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .age-modal .modal-btn-no:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+
         /* ===== ФУТЕР ===== */
         .footer {
             margin-top: 40px;
@@ -325,6 +412,19 @@
                 height: 44px;
                 font-size: 1.4rem;
             }
+
+            .age-modal .modal-content {
+                padding: 30px 20px;
+            }
+
+            .age-modal .modal-title {
+                font-size: 1.3rem;
+            }
+
+            .age-modal .modal-btn {
+                padding: 10px 24px;
+                font-size: 0.9rem;
+            }
         }
 
         @media (max-width: 420px) {
@@ -343,7 +443,6 @@
             }
         }
 
-        /* ===== АДАПТАЦИЯ ФУТЕРА ===== */
         @media (max-width: 480px) {
             .footer {
                 margin-top: 30px;
@@ -387,12 +486,36 @@
         <div class="emoji-card" data-emoji="❤"><span class="emoji">❤</span><span class="label">сердце</span></div>
         <div class="emoji-card" data-emoji="🍝"><span class="emoji">🍝</span><span class="label">кушает</span></div>
         <div class="emoji-card" data-emoji="😂"><span class="emoji">😂</span><span class="label">ебать довольная</span></div>
+        <div class="emoji-card" data-emoji="📞"><span class="emoji">📞</span><span class="label">связь</span></div>
+        <div class="emoji-card" data-emoji="🍔"><span class="emoji">🍔</span><span class="label">бургер</span></div>
+        <div class="emoji-card" data-emoji="🌊"><span class="emoji">🌊</span><span class="label">плаваем</span></div>
+        <div class="emoji-card" data-emoji="🍊"><span class="emoji">🍊</span><span class="label">мандарины</span></div>
+        <div class="emoji-card" data-emoji="🐎"><span class="emoji">🐎</span><span class="label">катается</span></div>
+
+        <!-- ===== КАРТОЧКА С 18+ ===== -->
+        <div class="emoji-card age-restricted" data-emoji="🍑"><span class="emoji">🍑</span><span class="label">@хуенная жопа</span></div>
+
+        <div class="emoji-card" data-emoji="🐯"><span class="emoji">🐯</span><span class="label">тигрицы</span></div>
+        <div class="emoji-card" data-emoji="👧"><span class="emoji">👧</span><span class="label">маленькая</span></div>
+    </div>
+
+    <!-- ===== МОДАЛЬНОЕ ОКНО 18+ ===== -->
+    <div class="age-modal" id="ageModal">
+        <div class="modal-content">
+            <span class="modal-emoji">🔞</span>
+            <div class="modal-title">Вам есть 18?</div>
+            <div class="modal-subtitle">это фото содержит контент для взрослых</div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-yes" id="ageYes">✅ Да</button>
+                <button class="modal-btn modal-btn-no" id="ageNo">❌ Нет</button>
+            </div>
+        </div>
     </div>
 
     <!-- ===== ФУТЕР С ТЕЛЕФОНОМ ===== -->
     <div class="footer">
         <p class="footer-text">По всем вопросам обращайтесь 🐺</p>
-        <a href="tel:+79001234567" class="footer-phone">+7 987 842 99 13</a>
+        <a href="tel:+79878429913" class="footer-phone">+7 987 842 99 13</a>
     </div>
 
     <!-- Всплывающее окно -->
@@ -403,63 +526,137 @@
     </div>
 
     <script>
-        const imageMap = {
-            '👹': 'img/demon.jpg',
-            '👑': 'img/korona.jpg',
-            '🇷🇺': 'img/russia.jpg',
-            '😆': 'img/dovolnya.jpg',
-            '🍻': 'img/yana_pivo.jpg',
-            '😘': 'img/pocelui.jpg',
-            '💐': 'img/buket.jpg',
-            '💂‍♀️': 'img/kavkaz.jpg',
-            '🐻': 'img/medved.jpg',
-            '🦆': 'img/utka.jpg',
-            '🖕🏿': 'img/fuck.jpg',
-            '🚬': 'img/siga.jpg',
-            '🤱': 'img/baram.jpg',
-            '🚔': 'img/mashina.jpg',
-            '🚽': 'img/unitaz.jpg',
-            '❤': 'img/serdce.jpg',
-            '🍝': 'img/kushaet.jpg',
-            '😂': 'img/smeshnox2.jpg'
-        };
+    const imageMap = {
+        '👹': 'img/demon.jpg',
+        '👑': 'img/korona.jpg',
+        '🇷🇺': 'img/russia.jpg',
+        '😆': 'img/dovolnya.jpg',
+        '🍻': 'img/yana_pivo.jpg',
+        '😘': 'img/pocelui.jpg',
+        '💐': 'img/buket.jpg',
+        '💂‍♀️': 'img/kavkaz.jpg',
+        '🐻': 'img/medved.jpg',
+        '🦆': 'img/utka.jpg',
+        '🖕🏿': 'img/fuck.jpg',
+        '🚬': 'img/siga.jpg',
+        '🤱': 'img/baram.jpg',
+        '🚔': 'img/mashina.jpg',
+        '🚽': 'img/unitaz.jpg',
+        '❤': 'img/serdce.jpg',
+        '🍝': 'img/kushaet.jpg',
+        '😂': 'img/smeshnox2.jpg',
+        '📞': 'img/svyaz.jpg',
+        '🍔': 'img/burger.jpg',
+        '🌊': 'img/plavaet.jpg',
+        '🍊': 'img/mandarin.jpg',
+        '🐎': 'img/loshad.jpg',
+        '🍑': 'img/ass.jpg',
+        '🐯': 'img/tigritsy.jpg',
+        '👧': 'img/devka.jpg',
+    };
 
-        const overlay = document.getElementById('fullscreenOverlay');
-        const fullImg = document.getElementById('fullscreenImg');
-        const fullLabel = document.getElementById('fullscreenLabel');
-        const closeBtn = document.getElementById('closeBtn');
-        const cards = document.querySelectorAll('.emoji-card');
+    const overlay = document.getElementById('fullscreenOverlay');
+    const fullImg = document.getElementById('fullscreenImg');
+    const fullLabel = document.getElementById('fullscreenLabel');
+    const closeBtn = document.getElementById('closeBtn');
+    const cards = document.querySelectorAll('.emoji-card');
 
-        function showFullscreen(emoji) {
-            const imgUrl = imageMap[emoji] || 'https://via.placeholder.com/600x400?text=Нет+картинки';
+    // ===== 18+ МОДАЛЬНОЕ ОКНО =====
+    const ageModal = document.getElementById('ageModal');
+    const ageYes = document.getElementById('ageYes');
+    const ageNo = document.getElementById('ageNo');
+    let pendingEmoji = null;
+
+    function closeAgeModal() {
+        ageModal.classList.remove('active');
+        pendingEmoji = null;
+    }
+
+    function closeFullscreen() {
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // ===== НОВЫЙ ПОКАЗ 18+ (СНАЧАЛА КАРТИНКА, ПОТОМ МОДАЛКА) =====
+    function showAgeModal(emoji) {
+        pendingEmoji = emoji;
+        // 👇 СНАЧАЛА ПОКАЗЫВАЕМ КАРТИНКУ
+        const imgUrl = imageMap[emoji];
+        if (imgUrl) {
             fullImg.src = imgUrl;
             fullLabel.textContent = emoji;
             overlay.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
+        // 👇 ЧЕРЕЗ 0.1 СЕКУНДЫ ПОКАЗЫВАЕМ МОДАЛКУ ПОВЕРХ
+        setTimeout(() => {
+            ageModal.classList.add('active');
+        }, 100);
+    }
 
-        function closeFullscreen() {
-            overlay.classList.remove('active');
-            document.body.style.overflow = '';
+    // ===== ОБРАБОТЧИКИ КАРТОЧЕК =====
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            const emoji = card.dataset.emoji;
+            if (card.classList.contains('age-restricted')) {
+                showAgeModal(emoji);
+            } else {
+                const imgUrl = imageMap[emoji];
+                if (imgUrl) {
+                    fullImg.src = imgUrl;
+                    fullLabel.textContent = emoji;
+                    overlay.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+        });
+    });
+
+    // ===== 18+ КНОПКИ =====
+    ageYes.addEventListener('click', () => {
+        if (pendingEmoji) {
+            ageModal.classList.remove('active');  // 👈 только модалка
+            document.body.style.overflow = 'hidden';  // картинка остаётся
+            pendingEmoji = null;
         }
+    });
 
-        cards.forEach(card => {
-            card.addEventListener('click', () => {
-                const emoji = card.dataset.emoji;
-                showFullscreen(emoji);
-            });
-        });
+    ageNo.addEventListener('click', () => {
+        ageModal.classList.remove('active');
+        overlay.classList.remove('active');  // 👈 картинка тоже закрывается
+        document.body.style.overflow = '';
+        pendingEmoji = null;
+    });
 
-        closeBtn.addEventListener('click', closeFullscreen);
-        overlay.addEventListener('click', (e) => {
-            if (e.target === overlay) closeFullscreen();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeFullscreen();
-        });
+    // ===== ЗАКРЫТИЕ 18+ ПО ФОНУ =====
+    ageModal.addEventListener('click', (e) => {
+        if (e.target === ageModal) {
+            closeAgeModal();
+        }
+    });
 
-        console.log('✨ Неоновая галерея Яны загружена');
-    </script>
+    // ===== ЗАКРЫТИЕ ОВЕРЛЕЯ =====
+    closeBtn.addEventListener('click', closeFullscreen);
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+            closeFullscreen();
+        }
+    });
+
+    // ===== ESCAPE =====
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (ageModal.classList.contains('active')) {
+                closeAgeModal();
+            } else if (overlay.classList.contains('active')) {
+                closeFullscreen();
+            }
+        }
+    });
+
+    console.log('✨ Неоновая галерея Яны загружена');
+    console.log('🍑 Картинка показывается сразу, поверх неё модалка 18+');
+</script>
 
 </body>
 </html>
