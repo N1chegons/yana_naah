@@ -249,6 +249,39 @@
             font-weight: 200;
         }
 
+        /* ===== ФУТЕР ===== */
+        .footer {
+            margin-top: 40px;
+            padding: 20px 0 10px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 300;
+        }
+
+        .footer-phone {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .footer-phone:hover {
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
         /* ===== АНИМАЦИИ ===== */
         @keyframes popIn {
             0% {
@@ -309,6 +342,17 @@
                 font-size: 1.8rem;
             }
         }
+
+        /* ===== АДАПТАЦИЯ ФУТЕРА ===== */
+        @media (max-width: 480px) {
+            .footer {
+                margin-top: 30px;
+                padding: 15px 0 8px;
+            }
+            .footer-phone {
+                font-size: 1rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -343,6 +387,12 @@
         <div class="emoji-card" data-emoji="❤"><span class="emoji">❤</span><span class="label">сердце</span></div>
         <div class="emoji-card" data-emoji="🍝"><span class="emoji">🍝</span><span class="label">кушает</span></div>
         <div class="emoji-card" data-emoji="😂"><span class="emoji">😂</span><span class="label">ебать довольная</span></div>
+    </div>
+
+    <!-- ===== ФУТЕР С ТЕЛЕФОНОМ ===== -->
+    <div class="footer">
+        <p class="footer-text">По всем вопросам обращайтесь 🐺</p>
+        <a href="tel:+79001234567" class="footer-phone">+7 987 842 99 13</a>
     </div>
 
     <!-- Всплывающее окно -->
