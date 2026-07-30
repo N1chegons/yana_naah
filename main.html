@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>Галерея Яны</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            background: #0b0b1a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ===== НЕОНОВЫЙ ФОН ===== */
+        .bg-glow {
+            position: fixed;
+            top: -20%;
+            left: -10%;
+            width: 60%;
+            height: 70%;
+            background: radial-gradient(circle at 30% 40%, rgba(255, 0, 150, 0.2), transparent 70%);
+            filter: blur(120px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-glow-2 {
+            position: fixed;
+            bottom: -20%;
+            right: -10%;
+            width: 60%;
+            height: 70%;
+            background: radial-gradient(circle at 70% 60%, rgba(0, 200, 255, 0.18), transparent 70%);
+            filter: blur(120px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-glow-3 {
+            position: fixed;
+            top: 40%;
+            left: 30%;
+            width: 40%;
+            height: 40%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.08), transparent 70%);
+            filter: blur(150px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== ЗАГОЛОВОК ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #f7971e, #ffd200, #f7971e);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s ease-in-out infinite;
+            letter-spacing: 2px;
+            text-shadow: 0 0 60px rgba(255, 215, 0, 0.2);
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.95rem;
+            margin-top: 6px;
+            font-weight: 300;
+            letter-spacing: 4px;
+        }
+
+        @keyframes shimmer {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* ===== СЕТКА ===== */
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 700px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== КАРТОЧКИ С НЕОНОМ ===== */
+        .emoji-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 22px 10px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Неоновый бордер-эффект при ховере */
+        .emoji-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 30px;
+            padding: 2px;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 215, 0, 0.4), transparent, rgba(255, 0, 150, 0.4), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .emoji-card:hover::before {
+            opacity: 1;
+        }
+
+        .emoji-card:hover {
+            transform: translateY(-10px) scale(1.04);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 215, 0, 0.15);
+            box-shadow: 0 20px 50px rgba(255, 215, 0, 0.08), 0 0 30px rgba(255, 215, 0, 0.03);
+        }
+
+        .emoji-card:active {
+            transform: scale(0.94);
+            transition-duration: 0.08s;
+        }
+
+        .emoji-card .emoji {
+            font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+            line-height: 1;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.0));
+        }
+
+        .emoji-card:hover .emoji {
+            transform: scale(1.15) rotate(-6deg);
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
+        }
+
+        .emoji-card .label {
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.25);
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: opacity 0.3s ease, color 0.3s ease;
+            opacity: 0;
+        }
+
+        .emoji-card:hover .label {
+            opacity: 1;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ===== ВСПЛЫВАЮЩЕЕ ОКНО ===== */
+        .fullscreen-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(24px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .fullscreen-overlay.active {
+            display: flex;
+        }
+
+        .fullscreen-overlay img {
+            max-width: 90vw;
+            max-height: 80vh;
+            border-radius: 28px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), 0 0 60px rgba(255, 215, 0, 0.05);
+            object-fit: contain;
+            animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .fullscreen-overlay .close-btn {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.8rem;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .fullscreen-overlay .close-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            transform: rotate(90deg);
+        }
+
+        .fullscreen-overlay .image-label {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1.1rem;
+            margin-top: 24px;
+            letter-spacing: 4px;
+            font-weight: 200;
+        }
+
+        /* ===== АНИМАЦИИ ===== */
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(30px);
+            }
+            70% {
+                transform: scale(1.02) translateY(-4px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* ===== АДАПТАЦИЯ ===== */
+        @media (max-width: 640px) {
+            .emoji-grid {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+                gap: 14px;
+            }
+
+            .emoji-card {
+                padding: 16px 6px 12px;
+                border-radius: 22px;
+            }
+
+            .fullscreen-overlay .close-btn {
+                top: 20px;
+                right: 20px;
+                width: 44px;
+                height: 44px;
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .emoji-grid {
+                grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+                gap: 10px;
+            }
+
+            .emoji-card {
+                padding: 12px 4px 10px;
+                border-radius: 18px;
+            }
+
+            .emoji-card .emoji {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Неоновый фон -->
+    <div class="bg-glow"></div>
+    <div class="bg-glow-2"></div>
+    <div class="bg-glow-3"></div>
+
+    <div class="header">
+        <h1>Галерея Яны</h1>
+        <p>НАЖМИ НА СМАЙЛИК</p>
+    </div>
+
+    <!-- Сетка -->
+    <div class="emoji-grid" id="emojiGrid">
+        <div class="emoji-card" data-emoji="👹"><span class="emoji">👹</span><span class="label">демон</span></div>
+        <div class="emoji-card" data-emoji="👑"><span class="emoji">👑</span><span class="label">корона</span></div>
+        <div class="emoji-card" data-emoji="🇷🇺"><span class="emoji">🇷🇺</span><span class="label">патриот</span></div>
+        <div class="emoji-card" data-emoji="😆"><span class="emoji">😆</span><span class="label">довольная</span></div>
+        <div class="emoji-card" data-emoji="🍻"><span class="emoji">🍻</span><span class="label">пиво</span></div>
+        <div class="emoji-card" data-emoji="😘"><span class="emoji">😘</span><span class="label">поцелуй</span></div>
+        <div class="emoji-card" data-emoji="💐"><span class="emoji">💐</span><span class="label">букет</span></div>
+        <div class="emoji-card" data-emoji="💂‍♀️"><span class="emoji">💂‍♀️</span><span class="label">кавказ</span></div>
+        <div class="emoji-card" data-emoji="🐻"><span class="emoji">🐻</span><span class="label">медведь</span></div>
+        <div class="emoji-card" data-emoji="🦆"><span class="emoji">🦆</span><span class="label">утка</span></div>
+        <div class="emoji-card" data-emoji="🖕🏿"><span class="emoji">🖕🏿</span><span class="label">фак</span></div>
+        <div class="emoji-card" data-emoji="🚬"><span class="emoji">🚬</span><span class="label">сига</span></div>
+        <div class="emoji-card" data-emoji="🤱"><span class="emoji">🤱</span><span class="label">баран</span></div>
+        <div class="emoji-card" data-emoji="🚔"><span class="emoji">🚔</span><span class="label">машина</span></div>
+        <div class="emoji-card" data-emoji="🚽"><span class="emoji">🚽</span><span class="label">унитаз</span></div>
+        <div class="emoji-card" data-emoji="❤"><span class="emoji">❤</span><span class="label">сердце</span></div>
+        <div class="emoji-card" data-emoji="🍝"><span class="emoji">🍝</span><span class="label">кушает</span></div>
+        <div class="emoji-card" data-emoji="😂"><span class="emoji">😂</span><span class="label">ебать довольная</span></div>
+    </div>
+
+    <!-- Всплывающее окно -->
+    <div class="fullscreen-overlay" id="fullscreenOverlay">
+        <button class="close-btn" id="closeBtn">✕</button>
+        <img id="fullscreenImg" src="" alt="">
+        <div class="image-label" id="fullscreenLabel"></div>
+    </div>
+
+    <script>
+        const imageMap = {
+            '👹': 'img/demon.jpg',
+            '👑': 'img/korona.jpg',
+            '🇷🇺': 'img/russia.jpg',
+            '😆': 'img/dovolnya.jpg',
+            '🍻': 'img/yana_pivo.jpg',
+            '😘': 'img/pocelui.jpg',
+            '💐': 'img/buket.jpg',
+            '💂‍♀️': 'img/kavkaz.jpg',
+            '🐻': 'img/medved.jpg',
+            '🦆': 'img/utka.jpg',
+            '🖕🏿': 'img/fuck.jpg',
+            '🚬': 'img/siga.jpg',
+            '🤱': 'img/baram.jpg',
+            '🚔': 'img/mashina.jpg',
+            '🚽': 'img/unitaz.jpg',
+            '❤': 'img/serdce.jpg',
+            '🍝': 'img/kushaet.jpg',
+            '😂': 'img/smeshnox2.jpg'
+        };
+
+        const overlay = document.getElementById('fullscreenOverlay');
+        const fullImg = document.getElementById('fullscreenImg');
+        const fullLabel = document.getElementById('fullscreenLabel');
+        const closeBtn = document.getElementById('closeBtn');
+        const cards = document.querySelectorAll('.emoji-card');
+
+        function showFullscreen(emoji) {
+            const imgUrl = imageMap[emoji] || 'https://via.placeholder.com/600x400?text=Нет+картинки';
+            fullImg.src = imgUrl;
+            fullLabel.textContent = emoji;
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFullscreen() {
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const emoji = card.dataset.emoji;
+                showFullscreen(emoji);
+            });
+        });
+
+        closeBtn.addEventListener('click', closeFullscreen);
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeFullscreen();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeFullscreen();
+        });
+
+        console.log('✨ Неоновая галерея Яны загружена');
+    </script>
+
+</body>
+</html>
